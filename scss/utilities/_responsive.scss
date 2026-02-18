@@ -1,0 +1,180 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.u-hidden {
+    display: none !important;
+}
+
+@include respond-to(desktop) {
+    .top-navbar {
+        padding: 0 16px;
+
+        &__left {
+            gap: 24px;
+        }
+    }
+
+    .header,
+    .controls,
+    .leave-dashboard {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header__nav {
+        gap: 24px;
+    }
+
+    .leave-card {
+        min-width: 200px;
+        width: 200px;
+    }
+}
+
+@include respond-to(tablet) {
+    .top-navbar {
+        &__left {
+            gap: 16px;
+        }
+
+        &__link {
+            font-size: 13px;
+        }
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+
+        &__left,
+        &__center,
+        &__right {
+            justify-content: center;
+            width: 100%;
+        }
+
+        &__center {
+            order: -1;
+        }
+
+        &__left {
+            justify-content: flex-start;
+        }
+    }
+
+    .header__nav {
+        gap: 20px;
+    }
+}
+
+@include respond-to(mobile) {
+    .top-navbar {
+        padding: 0 12px;
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        padding-bottom: 8px;
+
+        &__left {
+            gap: 12px;
+            flex-wrap: wrap;
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        &__logo {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        &__link {
+            font-size: 12px;
+            padding: 8px 0;
+        }
+
+        &__right {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+    }
+
+    .header {
+        padding: 0 12px;
+
+        &__nav {
+            width: 100%;
+            gap: 16px;
+            padding-bottom: 12px;
+        }
+
+        &__link {
+            font-size: 13px;
+        }
+    }
+
+    .controls {
+        padding: 12px;
+
+        &__left {
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        &__divider {
+            display: none;
+        }
+
+        &__center {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        &__date-box {
+            width: 100%;
+            justify-content: center;
+        }
+
+        &__date-text {
+            text-align: center;
+            font-size: 12px;
+        }
+
+        &__right {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
+
+    .leave-dashboard {
+        padding: 12px;
+    }
+
+    .leave-cards {
+        flex-direction: column;
+        overflow-x: visible;
+        overflow-y: visible;
+    }
+
+    .leave-card {
+        min-width: 100%;
+        width: 100%;
+    }
+
+    .view-toggle {
+        &__btn {
+            padding: 6px 8px;
+        }
+    }
+
+    .btn {
+        font-size: 13px;
+        padding: 8px 12px;
+
+        &--icon {
+            padding: 8px 10px;
+        }
+    }
+}

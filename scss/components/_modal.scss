@@ -1,0 +1,248 @@
+@use "../abstracts/variables" as *;
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+
+    &.modal--active {
+        display: block;
+    }
+}
+
+.modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $overlay-bg;
+}
+
+.modal__container {
+    position: relative;
+    max-width: 720px;
+    margin: 50px auto;
+    background-color: $white;
+    border-radius: 8px;
+    box-shadow: $modal-shadow;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid $border-header;
+}
+
+.modal__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+}
+
+.modal__close {
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    color: $text-muted;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+        background-color: $bg-color;
+        color: $text-primary;
+    }
+}
+
+.modal__body {
+    padding: 1.5rem;
+}
+
+.modal__footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+}
+
+.leave-form__section {
+    background-color: $white;
+    border-radius: 6px;
+    padding: 1.5rem;
+    border: 1px solid $border-section;
+}
+
+.leave-form__section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 1.5rem 0;
+}
+
+.leave-form__field {
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.leave-form__label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: 0.5rem;
+}
+
+.leave-form__required {
+    color: $error-red;
+}
+
+.leave-form__select,
+.leave-form__input,
+.leave-form__textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-family: $font-family;
+    font-size: 0.875rem;
+    color: $text-primary;
+    background-color: $white;
+    border: 1px solid $border-input;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+        border-color: $primary-blue;
+        box-shadow: $focus-shadow;
+    }
+
+    &::placeholder {
+        color: $text-muted;
+    }
+}
+
+.leave-form__select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+.leave-form__date-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.leave-form__date-input {
+    padding: 0.625rem 0.875rem;
+    font-family: $font-family;
+    font-size: 0.875rem;
+    color: $text-primary;
+    background-color: $white;
+    border: 1px solid $border-input;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+    cursor: pointer;
+
+    &:focus {
+        border-color: $primary-blue;
+        box-shadow: $focus-shadow;
+    }
+}
+
+.leave-form__textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.leave-form__checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-primary;
+    cursor: pointer;
+}
+
+.leave-form__checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: $primary-blue;
+}
+
+.leave-form__date-input[readonly] {
+    background-color: $bg-color;
+    cursor: not-allowed;
+}
+
+.leave-form__errors {
+    margin-top: 1rem;
+}
+
+.leave-form__error-message {
+    padding: 0.75rem 1rem;
+    background-color: $warning-bg;
+    border: 1px solid $warning-border;
+    border-left: 4px solid $error-red;
+    border-radius: 4px;
+    color: $warning-text;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.btn--secondary {
+    background-color: $white;
+    color: $text-primary;
+    border: 1px solid $border-input;
+
+    &:hover {
+        background-color: $bg-color;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal__container {
+        margin: 20px;
+        max-height: calc(100vh - 40px);
+    }
+
+    .leave-form__date-group {
+        grid-template-columns: 1fr;
+    }
+
+    .modal__footer {
+        flex-direction: column;
+
+        .btn {
+            width: 100%;
+        }
+    }
+}

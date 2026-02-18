@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.controls {
+    @include flex-between;
+    padding: 16px 24px;
+    background-color: $white;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid $border-light;
+
+    &__left {
+        color: $text-secondary;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+
+    &__text {
+        font-weight: 400;
+    }
+
+    &__divider {
+        margin: 0 12px;
+        color: $divider-gray;
+    }
+
+    &__center {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__date-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: $white;
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 1px solid $border-color;
+
+        .controls__nav-btn {
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            transition: none;
+
+            &:hover {
+                background-color: transparent;
+            }
+        }
+    }
+
+    &__nav-btn {
+        background: $white;
+        border: 1px solid $border-color;
+        cursor: pointer;
+        padding: 8px 12px;
+        color: $text-primary;
+        font-size: 14px;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: $bg-color;
+        }
+    }
+
+    &__date-text {
+        font-weight: 500;
+        font-size: 13px;
+        color: $text-primary;
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+}
+
+.view-toggle {
+    display: flex;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    background: $white;
+
+    &__btn {
+        background: none;
+        border: none;
+        padding: 6px 10px;
+        cursor: pointer;
+        color: $text-secondary;
+        @include flex-center;
+
+        &--active {
+            background-color: $white;
+            color: $navbar-bg;
+
+            .hamburgur-icon,
+            .calendar-icon {
+                filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(186deg) brightness(118%) contrast(119%);
+            }
+        }
+
+        &:hover:not(&--active) {
+            background-color: $bg-color;
+        }
+    }
+}

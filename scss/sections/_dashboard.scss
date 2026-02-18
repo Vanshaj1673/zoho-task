@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as *;
+
+.leave-dashboard {
+    padding: 20px 24px;
+    background-color: $bg-color;
+}
+
+.leave-cards {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: $border-color transparent;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: $border-color;
+        border-radius: 3px;
+
+        &:hover {
+            background-color: $divider-gray;
+        }
+    }
+}

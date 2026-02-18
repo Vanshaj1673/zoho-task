@@ -1,0 +1,149 @@
+@use "../abstracts/variables" as *;
+
+.upcoming-holidays {
+    margin-top: 1.5rem;
+    background-color: $white;
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: $card-shadow;
+}
+
+.upcoming-holidays__header {
+    margin-bottom: 1.25rem;
+}
+
+.upcoming-holidays__filter {
+    width: 100%;
+    max-width: 280px;
+    padding: 0.5rem 0.75rem;
+    font-family: $font-family;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-primary;
+    background-color: $white;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+
+    &:hover {
+        border-color: $primary-blue;
+    }
+
+    &:focus {
+        border-color: $primary-blue;
+        box-shadow: $focus-shadow;
+    }
+}
+
+.upcoming-holidays__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 176px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    border: 1px solid $border-light;
+    border-radius: 4px;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $scrollbar-thumb;
+        border-radius: 3px;
+
+        &:hover {
+            background: $scrollbar-hover;
+        }
+    }
+
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
+}
+
+.holiday-item {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid $gray-light;
+    transition: background-color 0.2s ease;
+    gap: 1.5rem;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: $gray-hover;
+    }
+}
+
+.holiday-item__date {
+    font-size: 0.875rem;
+    color: $text-primary;
+    font-weight: 400;
+}
+
+.holiday-item__name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: $text-heading;
+    font-weight: 500;
+}
+
+.holiday-item__icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+}
+
+.holiday-item__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.holiday-item__title {
+    font-size: 0.875rem;
+    color: $text-heading;
+    font-weight: 500;
+}
+
+.holiday-item__reason {
+    font-size: 0.75rem;
+    color: $text-secondary;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.holiday-item__empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+.holiday-item__reason-col {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    text-align: right;
+    padding-right: 0.5rem;
+}

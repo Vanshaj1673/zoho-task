@@ -1,0 +1,95 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.top-navbar {
+    background-color: $navbar-bg;
+    padding: 0 24px;
+    @include flex-between;
+    height: 48px;
+
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+    }
+
+    &__logo-img {
+        height: 28px;
+        width: auto;
+    }
+
+    &__link {
+        color: $white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 14px 0;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $white;
+        }
+
+        &--active {
+            color: $white;
+        }
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 4px;
+        @include flex-center;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: $card-shadow-hover;
+        }
+
+        &--primary {
+            background-color: $primary-blue;
+            color: $white;
+            font-size: 20px;
+            font-weight: 300;
+            width: 32px;
+            height: 32px;
+
+            &:hover {
+                background-color: $primary-blue;
+            }
+        }
+    }
+
+    &__icon {
+        width: 20px;
+        height: 20px;
+        filter: brightness(0) invert(1);
+    }
+
+    &__profile {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid $white;
+    }
+
+    &__profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}

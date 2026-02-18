@@ -1,0 +1,37 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.header {
+    background-color: $white;
+    padding: 0 24px;
+    border-bottom: 1px solid $border-color;
+
+    &__nav {
+        display: flex;
+        gap: 32px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        white-space: nowrap;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__link {
+        text-decoration: none;
+        color: $text-primary;
+        padding: 16px 0;
+        font-weight: 500;
+        font-size: 14px;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        flex-shrink: 0;
+
+        &--active {
+            color: $primary-blue;
+            border-bottom-color: $primary-blue;
+        }
+    }
+}

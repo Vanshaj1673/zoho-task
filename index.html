@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Summary</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="dist/css/main.css?v=6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="top-navbar">
+            <div class="top-navbar__left">
+                <div class="top-navbar__logo">
+                    <img src="assets/logo.svg" alt="Logo" class="top-navbar__logo-img">
+                </div>
+                <a href="#" class="top-navbar__link top-navbar__link--active">My Data</a>
+                <a href="#" class="top-navbar__link">Team</a>
+                <a href="#" class="top-navbar__link">Holidays</a>
+            </div>
+            <div class="top-navbar__right">
+                <button class="top-navbar__icon-btn top-navbar__icon-btn--primary">
+                    <span>+</span>
+                </button>
+                <button class="top-navbar__icon-btn">
+                    <img src="assets/search.svg" alt="Search" class="top-navbar__icon">
+                </button>
+                <button class="top-navbar__icon-btn">
+                    <img src="assets/notification.svg" alt="Notifications" class="top-navbar__icon">
+                </button>
+                <div class="top-navbar__profile">
+                    <img src="assets/Preferred Photograph.jpg" alt="Profile" class="top-navbar__profile-img">
+                </div>
+            </div>
+        </nav>
+
+        <header class="header">
+            <nav class="header__nav">
+                <a href="#" class="header__link header__link--active">Leave Summary</a>
+                <a href="#" class="header__link">Leave Balance</a>
+                <a href="#" class="header__link">Leave Requests</a>
+                <a href="#" class="header__link">Compensatory Request</a>
+                <a href="#" class="header__link">Leave Grant</a>
+            </nav>
+        </header>
+
+        <section class="controls">
+            <div class="controls__left">
+                <span class="controls__text">Leave booked this year : <span id="total-booked">0</span></span>
+                <span class="controls__divider">|</span>
+                <span class="controls__text">Absent : <span id="total-absent">0</span></span>
+            </div>
+            
+            <div class="controls__center">
+                <div class="controls__date-box">
+                    <button class="controls__nav-btn" id="prev-year-btn">&lt;</button>
+                    <img src="assets/calendar.svg" alt="Calendar" class="calendar-icon">
+                    <button class="controls__nav-btn" id="next-year-btn">&gt;</button>
+                </div>
+                <span class="controls__date-text" id="year-range-text">01-Jan-2026 - 31-Dec-2026</span>
+            </div>
+
+            <div class="controls__right">
+                <div class="view-toggle">
+                    <button class="view-toggle__btn view-toggle__btn--active">
+                        <img src="assets/hamburgur.png" alt="List View" class="hamburgur-icon">
+                    </button>
+                    <button class="view-toggle__btn">
+                        <img src="assets/calendar.svg" alt="Grid View" class="calendar-icon">
+                    </button>
+                </div>
+                <button class="btn btn--primary">Apply Leave</button>
+                <button class="btn btn--icon">•••</button>
+            </div>
+        </section>
+
+        <main class="leave-dashboard">
+            <div class="leave-cards" id="leave-cards-container">
+                <div class="leave-card">
+                    <div class="leave-card__title" title="Compensatory Off">Compensatory Off</div>
+                    <div class="leave-card__icon-container">
+                        <div class="leave-card__icon-box leave-card__icon-box--cmp">CMP</div>
+                    </div>
+                    <div class="leave-card__stats">
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Available</span>
+                            <span class="leave-card__stat-value leave-card__stat-value--available" id="comp-available">0</span>
+                            <span class="leave-card__stat-icon"></span>
+                        </div>
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Booked</span>
+                            <span class="leave-card__stat-value" id="comp-booked">0</span>
+                            <div class="leave-card__stat-icon leave-card__info-wrapper">
+                                <span class="leave-card__info">ⓘ</span>
+                                <div class="leave-card__tooltip">
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Used</span>
+                                        <span id="comp-used">0</span>
+                                    </div>
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Planned</span>
+                                        <span id="comp-planned">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-card">
+                    <div class="leave-card__title" title="My Day">My Day</div>
+                    <div class="leave-card__icon-container">
+                        <div class="leave-card__icon-box leave-card__icon-box--sun">
+                            <img src="assets/sunrise.svg" alt="icon" class="leave-card__icon-svg">
+                        </div>
+                    </div>
+                    <div class="leave-card__stats">
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Available</span>
+                            <span class="leave-card__stat-value leave-card__stat-value--available" id="myday-available">1</span>
+                            <span class="leave-card__stat-icon"></span>
+                        </div>
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Booked</span>
+                            <span class="leave-card__stat-value" id="myday-booked">0</span>
+                            <div class="leave-card__stat-icon leave-card__info-wrapper">
+                                <span class="leave-card__info">ⓘ</span>
+                                <div class="leave-card__tooltip">
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Used</span>
+                                        <span id="myday-used">0</span>
+                                    </div>
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Planned</span>
+                                        <span id="myday-planned">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-card">
+                    <div class="leave-card__title" title="Personal Time Off">Personal Time Off</div>
+                    <div class="leave-card__icon-container">
+                        <div class="leave-card__icon-box leave-card__icon-box--sun">
+                            <img src="assets/sunrise.svg" alt="icon" class="leave-card__icon-svg">
+                        </div>
+                    </div>
+                    <div class="leave-card__stats">
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Available</span>
+                            <span class="leave-card__stat-value leave-card__stat-value--available" id="pto-available">24</span>
+                            <span class="leave-card__stat-icon"></span>
+                        </div>
+                        <div class="leave-card__stat-row">
+                            <span class="leave-card__stat-label">Booked</span>
+                            <span class="leave-card__stat-value" id="pto-booked">0</span>
+                            <div class="leave-card__stat-icon leave-card__info-wrapper">
+                                <span class="leave-card__info">ⓘ</span>
+                                <div class="leave-card__tooltip">
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Used</span>
+                                        <span id="pto-used">0</span>
+                                    </div>
+                                    <div class="leave-card__tooltip-row">
+                                        <span>Planned</span>
+                                        <span id="pto-planned">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="upcoming-holidays">
+                <div class="upcoming-holidays__header">
+                    <select class="upcoming-holidays__filter" id="holiday-filter">
+                        <option value="all">Upcoming Leaves & Holidays</option>
+                        <option value="leaves">Upcoming Leaves</option>
+                        <option value="holidays">Upcoming Holidays</option>
+                    </select>
+                </div>
+                <div class="upcoming-holidays__list" id="upcoming-holidays-list">
+                </div>
+            </section>
+
+            <section class="upcoming-holidays">
+                <div class="upcoming-holidays__header">
+                    <select class="upcoming-holidays__filter" id="past-filter">
+                        <option value="all">Past Leaves & Holidays</option>
+                        <option value="leaves">Past Leaves</option>
+                        <option value="holidays">Past Holidays</option>
+                    </select>
+                </div>
+                <div class="upcoming-holidays__list" id="past-holidays-list">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="apply-leave-modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <div class="modal__header">
+                <h2 class="modal__title">Apply Leave</h2>
+                <button class="modal__close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal__body">
+                <form id="apply-leave-form" class="leave-form">
+                    <div class="leave-form__section">
+                        <h3 class="leave-form__section-title">Leave</h3>
+                        
+                        <div class="leave-form__field">
+                            <label class="leave-form__label">
+                                Leave type <span class="leave-form__required">*</span>
+                            </label>
+                            <select class="leave-form__select" id="leave-type" required>
+                                <option value="">Select</option>
+                                <option value="Compensatory Off">Compensatory Off</option>
+                                <option value="My Day">My Day</option>
+                                <option value="Personal Time Off">Personal Time Off</option>
+                            </select>
+                        </div>
+
+                        <div class="leave-form__field">
+                            <label class="leave-form__label">
+                                Date <span class="leave-form__required">*</span>
+                            </label>
+                            <div class="leave-form__date-group">
+                                <input type="date" class="leave-form__date-input" id="start-date" required>
+                                <input type="date" class="leave-form__date-input" id="end-date" required>
+                            </div>
+                        </div>
+
+                        <div class="leave-form__field">
+                            <label class="leave-form__checkbox-label">
+                                <input type="checkbox" id="half-day-checkbox" class="leave-form__checkbox">
+                                <span>Half Day</span>
+                            </label>
+                        </div>
+
+                        <div class="leave-form__field u-hidden" id="half-day-type-container">
+                            <label class="leave-form__label">Half Day Type</label>
+                            <select class="leave-form__select" id="half-day-type">
+                                <option value="first-half">First Half</option>
+                                <option value="second-half">Second Half</option>
+                            </select>
+                        </div>
+
+                        <div class="leave-form__field u-hidden" id="occasion-container">
+                            <label class="leave-form__label">
+                                Occasion <span class="leave-form__required">*</span>
+                            </label>
+                            <select class="leave-form__select" id="occasion-select">
+                                <option value="">Select Occasion</option>
+                                <option value="myBirthday">My Birthday</option>
+                                <option value="wifeBirthday">Wife's Birthday</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="childBirthday">Child's Birthday</option>
+                            </select>
+                        </div>
+
+                        <div class="leave-form__field">
+                            <label class="leave-form__label">
+                                Reason for leave <span class="leave-form__required">*</span>
+                            </label>
+                            <textarea class="leave-form__textarea" id="leave-reason" rows="4" required></textarea>
+                        </div>
+
+                        <div class="leave-form__errors" id="form-errors"></div>
+                    </div>
+
+                    <div class="modal__footer">
+                        <button type="submit" class="btn btn--primary">Submit</button>
+                        <button type="button" class="btn btn--secondary" id="modal-cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
