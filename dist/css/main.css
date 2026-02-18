@@ -324,6 +324,17 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #c1c1c1 transparent;
 }
+@media (max-width: 600px) {
+  .upcoming-holidays__list {
+    overflow-x: auto;
+    padding-right: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .upcoming-holidays__list::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 .holiday-item {
   display: grid;
@@ -339,6 +350,11 @@ body {
 }
 .holiday-item:hover {
   background-color: #fafbfc;
+}
+@media (max-width: 600px) {
+  .holiday-item {
+    min-width: 400px;
+  }
 }
 
 .holiday-item__date {

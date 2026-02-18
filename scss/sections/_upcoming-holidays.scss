@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
 
 .upcoming-holidays {
     margin-top: 1.5rem;
@@ -73,6 +74,17 @@
 
     scrollbar-width: thin;
     scrollbar-color: $scrollbar-thumb transparent;
+
+    @include respond-to(mobile) {
+        overflow-x: auto;
+        padding-right: 0;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
 }
 
 .holiday-item {
@@ -90,6 +102,10 @@
 
     &:hover {
         background-color: $gray-hover;
+    }
+
+    @include respond-to(mobile) {
+        min-width: 400px;
     }
 }
 
